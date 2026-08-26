@@ -7,16 +7,19 @@ on:
       - completed
     branches:
       - main
+  # Manual fallback for when GitHub event delivery is delayed. The build must
+  # have produced images for the same commit first.
+  workflow_dispatch:
 
 jobs:
   deploy:
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - name: Install Helm
         uses: azure/setup-helm@v3
@@ -88,7 +91,7 @@ jobs:
             --atomic \
             --timeout 10m \
             --namespace rivestack-demo \
-            --set image.tag=${{ github.event.workflow_run.head_sha }} \
+            --set image.tag=${{ github.event.workflow_run.head_sha || github.sha }} \
             --kubeconfig kubeconfig.yaml
 
       - name: Deploy frontend
@@ -98,5 +101,5 @@ jobs:
             --atomic \
             --timeout 10m \
             --namespace rivestack-demo \
-            --set image.tag=${{ github.event.workflow_run.head_sha }} \
+            --set image.tag=${{ github.event.workflow_run.head_sha || github.sha }} \
             --kubeconfig kubeconfig.yaml
