@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Zap, Clock, Layers, Search, Info, Box } from 'lucide-vue-next'
+import { Zap, Clock, Layers, Search, Box } from 'lucide-vue-next'
 import type { PerformanceStats } from '@/types'
 
 defineProps<{
@@ -35,9 +35,5 @@ defineProps<{
         <span>{{ performance.index_type.toUpperCase() }} / {{ performance.similarity_metric }}</span>
       </span>
     </div>
-    <p class="mt-3 flex items-start gap-1.5 border-t pt-2.5 text-[11px] leading-snug text-muted-foreground">
-      <Info class="mt-px h-3 w-3 shrink-0" />
-      Running on a shared Rivestack instance. Dedicated instances deliver significantly faster performance.
-    </p>
   </div>
 </template>
