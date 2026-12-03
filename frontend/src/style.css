@@ -4,8 +4,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: 'JetBrains Mono', ui-monospace, 'SF Mono', 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  --font-sans: "Satoshi", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -18,6 +18,7 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -28,6 +29,11 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-sky: var(--brand-sky);
+  --color-brand-cyan: var(--brand-cyan);
+  --color-brand-tint: var(--brand-tint);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -35,68 +41,119 @@
   --color-chart-5: var(--chart-5);
 }
 
+/* Same tokens as the Rivestack app (app.rivestack.io): one typeface
+   (Satoshi), white surfaces and the logo blue. Hex values on purpose, so
+   use var(--x) or color-mix() with them, never hsl(var(--x)). */
 :root {
-  /* Square corners for the retro terminal look (matches rivestack.io app). */
-  --radius: 0rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.141 0.005 285.823);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.141 0.005 285.823);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.141 0.005 285.823);
-  /* Brand blue #214bff (exact hex — avoids oklch gamut-clamping to periwinkle) */
-  --primary: #214bff;
-  --primary-foreground: oklch(0.98 0 0);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.21 0.006 285.885);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: #214bff;
-  --chart-1: oklch(0.809 0.105 251.813);
-  --chart-2: oklch(0.58 0.24 264);
-  --chart-3: oklch(0.48 0.27 264);
-  --chart-4: oklch(0.40 0.22 264);
-  --chart-5: oklch(0.35 0.18 264);
+  /* Logo colours */
+  --brand: #1936fe;
+  --brand-strong: #1228c9;
+  --brand-sky: #3f98fe;
+  --brand-cyan: #4fcdff;
+  --brand-tint: #eef2ff;
+
+  /* 10px controls, 14px cards (rounded-xl) */
+  --radius: 0.625rem;
+
+  --background: #ffffff;
+  --foreground: #0d1526;
+  --card: #ffffff;
+  --card-foreground: #0d1526;
+  --popover: #ffffff;
+  --popover-foreground: #0d1526;
+  --primary: var(--brand);
+  --primary-foreground: #ffffff;
+  --primary-hover: var(--brand-strong);
+  --secondary: var(--brand-tint);
+  --secondary-foreground: var(--brand-strong);
+  --muted: #f4f6fb;
+  /* 5.9:1 on white, safe for small text */
+  --muted-foreground: #5a6478;
+  --accent: var(--brand-tint);
+  --accent-foreground: #0d1526;
+  --destructive: #dc2626;
+  --border: #e5e9f2;
+  --input: #d9dfeb;
+  --ring: var(--brand);
+
+  --chart-1: var(--brand);
+  --chart-2: var(--brand-sky);
+  --chart-3: var(--brand-cyan);
+  --chart-4: #8ea6ff;
+  --chart-5: #0b1c8c;
+
+  color-scheme: light;
 }
 
+/* Dark: deep navy with a lifted logo blue, so white text on primary
+   buttons still passes AA (4.6:1). */
 .dark {
-  /* Softer charcoal instead of near-black (matches rivestack.io app). */
-  --background: oklch(0.205 0.006 285.823);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.25 0.006 285.885);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.25 0.006 285.885);
-  --popover-foreground: oklch(0.985 0 0);
-  /* Lighter blue for contrast on dark */
-  --primary: #4f6dff;
-  --primary-foreground: oklch(0.98 0 0);
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: #4f6dff;
-  --chart-1: oklch(0.809 0.105 251.813);
-  --chart-2: oklch(0.65 0.22 264);
-  --chart-3: oklch(0.58 0.24 264);
-  --chart-4: oklch(0.50 0.22 264);
-  --chart-5: oklch(0.42 0.18 264);
+  --brand: #4864ff;
+  --brand-strong: #8fa2ff;
+  --brand-tint: #18213d;
+
+  --background: #0b1020;
+  --foreground: #e7ebf5;
+  --card: #101627;
+  --card-foreground: #e7ebf5;
+  --popover: #121a2d;
+  --popover-foreground: #e7ebf5;
+  --primary: var(--brand);
+  --primary-foreground: #ffffff;
+  /* Darker on hover keeps white button text above AA. */
+  --primary-hover: color-mix(in srgb, var(--brand) 86%, #000000);
+  --secondary: var(--brand-tint);
+  --secondary-foreground: #c7d2ff;
+  --muted: #151c2f;
+  /* 7.2:1 on the page background */
+  --muted-foreground: #94a0b8;
+  --accent: #18213d;
+  --accent-foreground: #e7ebf5;
+  --destructive: #ef4444;
+  --border: #1f2840;
+  --input: #2a3450;
+  --ring: #6a84ff;
+
+  --chart-1: var(--brand);
+  --chart-2: var(--brand-sky);
+  --chart-3: var(--brand-cyan);
+  --chart-4: #8ea6ff;
+  --chart-5: #c7d2ff;
+
+  color-scheme: dark;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
+  }
+  :is(h1, h2, h3, h4) {
+    letter-spacing: -0.015em;
+  }
+  /* Form controls do not inherit the page font by default. */
+  :is(button, input, select, textarea) {
+    font-family: inherit;
+  }
+  /* Numbers line up in badges and readouts. */
+  [data-slot="badge"] {
+    font-variant-numeric: tabular-nums;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--brand) 16%, transparent);
+  }
+  .dark ::selection {
+    background: color-mix(in srgb, var(--ring) 35%, transparent);
+  }
+  /* Code stays monospace. */
+  :is(code, pre, kbd, samp) {
+    font-family: var(--font-mono);
   }
 }

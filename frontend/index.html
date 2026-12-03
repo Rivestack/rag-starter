@@ -33,16 +33,14 @@
 
     <!-- Additional SEO -->
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#214bff" />
+    <meta name="theme-color" content="#1936fe" />
     <meta name="author" content="Rivestack" />
     <link rel="sitemap" type="application/xml" href="https://ask.rivestack.io/sitemap.xml" />
 
-    <!-- Preconnect for performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-    <!-- Fonts: JetBrains Mono (retro terminal look, matches rivestack.io) -->
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Fonts: Satoshi, the same typeface as the Rivestack app -->
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" rel="stylesheet" />
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -54,11 +52,6 @@
       "description": "Semantic search over Hacker News stories and comments, powered by Rivestack pgvector and OpenAI embeddings.",
       "applicationCategory": "SearchApplication",
       "operatingSystem": "Any",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
       "creator": {
         "@type": "Organization",
         "name": "Rivestack",

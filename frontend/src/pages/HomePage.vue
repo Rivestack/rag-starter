@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, watch } from 'vue'
+import { AlertCircle } from 'lucide-vue-next'
 import { useRoute, useRouter } from 'vue-router'
 import SearchBox from '@/components/SearchBox.vue'
 import SearchResults from '@/components/SearchResults.vue'
@@ -35,29 +36,16 @@ fetchStats()
 </script>
 
 <template>
-  <!-- Hero (before first search): a retro terminal window -->
-  <div v-if="!hasSearched && !isSearching" class="w-full pt-8 pb-2">
-    <div class="border-2 border-foreground bg-card shadow-[6px_6px_0_0_#214bff]">
-      <!-- Titlebar: traffic-light dots + path -->
-      <div class="flex items-center gap-2 border-b-2 border-foreground bg-muted px-3 py-2">
-        <span class="h-3 w-3 rounded-full bg-[#ff5f57]" />
-        <span class="h-3 w-3 rounded-full bg-[#febc2e]" />
-        <span class="h-3 w-3 rounded-full bg-[#28c840]" />
-        <span class="ml-2 text-xs text-muted-foreground">~/rivestack/ask-hn</span>
-      </div>
-      <!-- Body -->
-      <div class="px-5 py-7 sm:px-7 sm:py-8">
-        <p class="text-sm">
-          <span class="text-primary">visitor@rivestack</span><span class="text-muted-foreground"> ~ $ </span><span class="text-foreground">semantic-search --over hacker-news</span>
-        </p>
-        <h2 class="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
-          <span class="text-primary">#</span> Search Hacker News
-        </h2>
-        <p class="mt-2 max-w-xl text-sm text-muted-foreground">
-          <span class="text-primary">//</span> semantic search over stories + comments, powered by Rivestack pgvector
-        </p>
-      </div>
-    </div>
+  <!-- Hero (before first search) -->
+  <div v-if="!hasSearched && !isSearching" class="w-full pt-6 pb-1 text-center sm:pt-10">
+    <span class="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-2.5 py-0.5 text-xs font-medium text-primary">
+      <span class="size-1.5 rounded-full bg-primary" />
+      Live demo
+    </span>
+    <h2 class="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">Search Hacker News</h2>
+    <p class="mx-auto mt-3 max-w-lg text-[15px] leading-relaxed text-balance text-muted-foreground">
+      Semantic search over stories and comments, powered by Rivestack pgvector.
+    </p>
   </div>
 
   <SearchBox v-model="query" :is-searching="isSearching" @search="handleSearch" />
@@ -66,9 +54,10 @@ fetchStats()
   <div
     v-if="error && !isSearching"
     role="alert"
-    class="mt-4 rounded border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive"
+    class="flex w-full items-start gap-2.5 rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive"
   >
-    <span class="text-primary">//</span> {{ error }}
+    <AlertCircle class="mt-0.5 h-4 w-4 shrink-0" />
+    <span>{{ error }}</span>
   </div>
   <StatsBar v-if="stats" :stats="stats" />
   <PerformanceStats v-if="performance" :performance="performance" />
