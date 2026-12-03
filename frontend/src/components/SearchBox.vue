@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { Loader2, CornerDownLeft } from 'lucide-vue-next'
+import { computed } from 'vue'
+import { useMediaQuery } from '@vueuse/core'
+import { Loader2, Search } from 'lucide-vue-next'
 import { Button } from '@/components/ui/button'
 
 const query = defineModel<string>({ required: true })
@@ -7,6 +9,12 @@ const query = defineModel<string>({ required: true })
 defineProps<{
   isSearching: boolean
 }>()
+
+// The full example query does not fit next to the button on phones.
+const isWide = useMediaQuery('(min-width: 640px)')
+const placeholder = computed(() =>
+  isWide.value ? 'Search Hacker News, e.g. best programming languages 2026' : 'Search Hacker News',
+)
 
 const emit = defineEmits<{
   search: []
@@ -23,24 +31,24 @@ function handleKeydown(e: KeyboardEvent) {
 <template>
   <div class="w-full">
     <div class="relative">
-      <span
-        class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 select-none text-lg font-bold text-primary"
+      <Search
+        class="pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted-foreground"
         aria-hidden="true"
-      >$</span>
+      />
       <input
         v-model="query"
         type="text"
-        placeholder="search hacker news… e.g. best programming languages 2026"
-        class="w-full h-14 pl-10 pr-28 rounded-none border-2 border-border bg-card text-base transition-colors focus:outline-none focus:border-primary placeholder:text-muted-foreground/60"
+        aria-label="Search Hacker News"
+        :placeholder="placeholder"
+        class="h-13 w-full min-w-0 rounded-xl border border-input bg-card pl-11 pr-[6.5rem] text-base shadow-xs transition-[color,box-shadow,border-color] outline-none placeholder:text-muted-foreground/80 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/20 dark:bg-input/30"
         @keydown="handleKeydown"
       />
       <Button
-        class="absolute right-2 top-1/2 -translate-y-1/2 h-10"
+        class="absolute right-1.5 top-1/2 h-10 -translate-y-1/2 rounded-lg px-4"
         :disabled="!query.trim() || isSearching"
         @click="emit('search')"
       >
-        <Loader2 v-if="isSearching" class="h-4 w-4 animate-spin mr-1.5" />
-        <CornerDownLeft v-else class="h-4 w-4 mr-1.5" />
+        <Loader2 v-if="isSearching" class="h-4 w-4 animate-spin" />
         Search
       </Button>
     </div>
